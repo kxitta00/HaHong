@@ -179,7 +179,10 @@ export const rooms: Room[] = [
             detail: "จุดสังเกต: ป้ายสาขาวิชาเทคโนโลยีสารสนเทศและการสื่อสาร (ICT)",
             image: img("b3-floor7-ict.jpg"),
             alt: "ชั้น 7 ป้ายสาขาวิชาเทคโนโลยีสารสนเทศและการสื่อสาร",
-            marker: { kind: "circle", x: 77, y: 34, size: 22 },
+            marker: [
+              { kind: "circle", x: 77, y: 34, size: 22 },
+              { kind: "arrow", x: 50, y: 62, rotate: 180, size: 25 },
+            ],
           },
           {
             tag: "ทางเดินชั้น 7",
