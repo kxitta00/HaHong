@@ -3,8 +3,8 @@
 
 // x, y = ตำแหน่งจุดกึ่งกลางของ marker เป็น % ของกรอบรูป (0–100) วัดจากซ้ายและจากบน
 export type Marker =
-  // ลูกศรสีส้มขอบขาว กว้าง 23% ของกรอบรูป rotate เป็นองศา: 0 = ชี้ขวา, -90 = ชี้ขึ้น (เดินตรงไป), 180 = ชี้ซ้าย, 90 = ชี้ลง
-  | { kind: "arrow"; x: number; y: number; rotate: number }
+  // ลูกศรสีส้มขอบขาว กว้าง 23% ของกรอบรูป (ปรับได้ด้วย size) rotate เป็นองศา: 0 = ชี้ขวา, -90 = ชี้ขึ้น (เดินตรงไป), 180 = ชี้ซ้าย, 90 = ชี้ลง
+  | { kind: "arrow"; x: number; y: number; rotate: number; size?: number }
   // วงกลมสีส้มขอบขาว (ใช้บนรูปถ่าย) size = เส้นผ่านศูนย์กลางเป็น % ของความกว้างกรอบรูป
   | { kind: "circle"; x: number; y: number; size: number }
   // วงแหวนสีฟ้าหลัก (ใช้บนแผนผังเท่านั้น เพราะแผนผังมีหมุดสีส้มอยู่แล้ว)
@@ -18,7 +18,7 @@ export type Step = {
   detail: string; // คำอธิบาย / จุดสังเกต
   image: string;
   alt: string;
-  marker?: Marker;
+  marker?: Marker | Marker[];
 };
 
 // ทางเข้าหนึ่งเส้น (เช่น ฝั่ง A / ฝั่ง B)
@@ -96,13 +96,17 @@ export const rooms: Room[] = [
         detail: "อาคาร B อยู่ทางซ้าย อาคาร A อยู่ทางขวา ห้อง 707 อยู่ฝั่ง A",
         image: img("03-courtyard.jpg"),
         alt: "ลานกลางระหว่างอาคาร 34B และ 34A",
-        marker: {
-          kind: "labels",
-          items: [
-            { text: "B", x: 17.7, y: 46.8 },
-            { text: "A", x: 82.3, y: 46.8, highlight: true },
-          ],
-        },
+        marker: [
+          {
+            kind: "labels",
+            items: [
+              { text: "B", x: 17.7, y: 46.8 },
+              { text: "A", x: 82.3, y: 46.8, highlight: true },
+            ],
+          },
+          { kind: "arrow", x: 32, y: 62, rotate: -85, size: 17 },
+          { kind: "arrow", x: 64, y: 62, rotate: -90, size: 17 },
+        ],
       },
     ],
     routes: [
