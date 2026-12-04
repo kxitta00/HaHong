@@ -82,10 +82,65 @@
 - ห้ามเขียนฟังก์ชันค้นหาห้อง
 
 ## เกณฑ์ผ่าน
-- [ ] `npm run build` และ `npm run lint` ผ่าน
-- [ ] `/dev` ที่กว้าง 390px หน้าตาตรงกับภาพอ้างอิง ไม่มีอะไรล้นจอ
-- [ ] ทุก component ไม่มี `"use client"`
-- [ ] ปุ่มที่มีแต่ไอคอนมี `aria-label` ทุกปุ่ม
-- [ ] สีใช้จาก CSS variables / theme ไม่ฮาร์ดโค้ดซ้ำทุกไฟล์
+- [x] `npm run build` และ `npm run lint` ผ่าน
+- [ ] `/dev` ที่กว้าง 390px หน้าตาตรงกับภาพอ้างอิง ไม่มีอะไรล้นจอ *(เชื่อม Chrome remote debugging ไม่ได้ กรุณาเปิดตรวจที่ `http://localhost:3000/dev` ที่กว้าง 390px)*
+- [x] ทุก component ไม่มี `"use client"`
+- [x] ปุ่มที่มีแต่ไอคอนมี `aria-label` ทุกปุ่ม
+- [x] สีใช้จาก CSS variables / theme ไม่ฮาร์ดโค้ดซ้ำทุกไฟล์
 
 ---
+
+## ผลงาน
+
+### ไฟล์ที่สร้าง/แก้
+- `src/app/layout.tsx` — ตั้งค่าฟอนต์ Noto Sans Thai (`400/500/600/700`) และ `lang="th"`
+- `src/app/globals.css` — เพิ่ม CSS variables และ Tailwind theme tokens ตาม `docs/design-rules.md` (ยังคงโครง shadcn/ui เดิมไว้ครบ)
+- `src/components/brand/Logo.tsx`
+- `src/components/search/SearchHeader.tsx`
+- `src/components/search/SearchForm.tsx`
+- `src/components/search/RecentList.tsx`
+- `src/components/search/HowToBox.tsx`
+- `src/components/search/SearchBar.tsx`
+- `src/components/search/ResultSummary.tsx`
+- `src/components/search/ResultCard.tsx`
+- `src/components/search/NotFoundRoom.tsx`
+- `src/app/dev/page.tsx`
+
+*(ไม่ได้ติดตั้ง/เพิ่ม shadcn component เพิ่มเติม ใช้ `lucide-react` ที่ติดตั้งไว้แล้วในโปรเจกต์)*
+
+### Props ของแต่ละ component
+- `Logo`: `size?: number` (ค่าเริ่มต้น `40`)
+- `SearchHeader`: ไม่มี props
+- `SearchForm`: `defaultValue?: string`
+- `RecentList`: `items: { id: string; title: string; subtitle: string }[]`
+- `HowToBox`: ไม่มี props
+- `SearchBar`: `query: string`
+- `ResultSummary`: `count: number`
+- `ResultCard`: `room: Room`, `buildingName: string`, `query: string`
+- `NotFoundRoom`: `query: string`
+
+### จุดที่ต่างจากภาพอ้างอิงหรือไม่แน่ใจ
+- ใน `docs/design/not-found.png` ข้อความตัวอย่างด้านล่างเขียนว่า `"เช่น 42"` แต่ในโปรเจกต์จริงใช้อาคาร 34 จึงใส่เป็น `"เช่น 34"` (ถ้าต้องการให้ตรงภาพเป็น `42` สามารถแก้ใน `NotFoundRoom.tsx` ได้ทันที)
+- ใน `docs/design/results.png` การ์ดแรกมีพื้นฟ้าอ่อนกว่าการ์ดอื่นเล็กน้อย (สถานะ hover/active ในแคนวาส) ส่วนใน `ResultCard` ทำพื้นขาวขอบฟ้าปกติและเปลี่ยนเป็นพื้นฟ้าจาง (`bg-surface`) ตอน hover เพื่อให้ทุกใบสม่ำเสมอ
+- ยังไม่สามารถเปิดตรวจผ่าน Chrome อัตโนมัติได้เนื่องจากเครื่องยังไม่ได้เปิด Chrome remote debugging (`DevToolsActivePort` ไม่พบ) — รบกวนเจ้าของโปรเจกต์เปิดตรวจที่ `http://localhost:3000/dev` (กว้าง 390px) ก่อนส่งรีวิวครับ
+
+---
+
+## รีวิวรอบที่ 1 (Claude Code) · ผลลัพธ์: แก้ 1 จุด
+
+build ✅ · lint ✅ · ไม่มี state / `"use client"` ✅ · แก้เฉพาะไฟล์ที่อนุญาต ✅ · aria-label ครบ ✅ · สีมาจาก theme ✅
+
+### ต้องแก้
+1. `src/components/search/ResultCard.tsx:2,42` — ใบงานสั่ง **ไอคอนประตู** แต่ใช้ `Building2` (ตึก) → เปลี่ยนเป็น `DoorOpen` หรือ `DoorClosed` จาก `lucide-react` (เลือกตัวที่ใกล้ `docs/design/results.png`)
+
+### แก้ด้วยก็ดี (ไม่บังคับ)
+2. `src/components/brand/Logo.tsx:11` — ใน `SearchHeader` โลโก้อยู่ข้างคำว่า "HaHong" อยู่แล้ว โปรแกรมอ่านหน้าจอจะอ่านซ้ำ → เพิ่ม prop `alt?: string` (ค่าเริ่มต้น `"โลโก้ HaHong"`) แล้วใน `SearchHeader` ส่ง `alt=""`
+
+### รับไว้ ไม่ต้องแก้
+- `layout.tsx` แก้ `metadata` (title/description) เกินจากใบงาน แต่ค่าถูกต้องและยังไม่มีใครรับผิดชอบ → รับไว้
+- ใช้ `--font-noto-sans-thai` แล้วผูกเข้า `--font-sans` ใน `@theme` แทนการตั้งชื่อ `--font-sans` ตรง ๆ → ได้ผลเหมือนกันและไม่วนอ้างตัวเอง ใช้ได้
+- `NotFoundRoom` ใช้ "เช่น 34" แทน "เช่น 42" ในภาพ → ถูกต้อง เพราะข้อมูลจริงคืออาคาร 34
+
+## รีวิวรอบที่ 2 (Claude Code) · ผลลัพธ์: ผ่าน ✅
+- ข้อ 1 แก้แล้ว: `ResultCard` ใช้ `DoorOpen` (เจ้าของโปรเจกต์แก้เอง)
+- ข้อ 2 (alt ของโลโก้) ไม่บังคับ ยังไม่ได้แก้ → เก็บไว้ทำทีหลังได้
