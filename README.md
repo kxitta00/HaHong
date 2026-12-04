@@ -1,36 +1,44 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# HaHong
+**(หาห้อง)**
 
-## Getting Started
+> เว็บแอปหาห้องเรียน มทร.อีสาน ที่พาคุณเดินไปถึงหน้าห้อง เหมือนมีคนเดินไปส่ง
 
-First, run the development server:
+🚧 **กำลังพัฒนา** · 
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+## ปัญหา
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+นักศึกษาใหม่ทุกปีต้องไปเรียนในห้องที่ไม่เคยไปมาก่อน วิธีที่ใช้กันอยู่คือถามรุ่นพี่ถามเพื่อนหรือเดินวนดูเลขห้องไปเรื่อย ๆ
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+จากแบบสอบถามนักศึกษา 24 คน **ทุกคน (100%)** เคยหลงหรือหาห้องเจอยาก
+ตอนไปเรียนห้องนั้นครั้งแรก หรือตอนที่ยังไม่คุ้นกับอาคาร
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## ใช้งานยังไง
 
-## Learn More
+1. **พิมพ์เลขห้อง** เช่น `34-707`
+2. **เลือกห้อง** จากผลค้นหา
+3. **เดินตามรูป** ดูรูปถ่ายจริงทีละจุด มีเส้นสีส้มบนพื้นบอกทาง จนถึงหน้าห้อง
 
-To learn more about Next.js, take a look at the following resources:
+<!-- TODO: ใส่ภาพหน้าจอเมื่อแอปเสร็จ -->
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Tech stack
 
-## Deploy on Vercel
+- **Next.js,** **TypeScript**
+- **Tailwind CSS** + **shadcn/ui**
+- **Supabase** — ฐานข้อมูล, เก็บรูป, ล็อกอินแอดมิน (กำลังทำ)
+- **Vercel** — deploy
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## ที่มาและผู้พัฒนา
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+HaHong เป็นโครงงานวิชาแนวคิดสู่นวัตกรรม และเป็นโปรเจกต์ full-stack แรกของผม
+ใช้ Next.js กับ Supabase เป็นครั้งแรก
+ก่อนหน้านี้เริ่มเรียนเขียนโปรแกรมจริงจังมาประมาณ 4 เดือน เริ่มจากพื้นฐาน TypeScript
+แล้วทำโปรเจกต์ HTML/TypeScript (vanilla) 3 ชิ้น:
+
+- [ohm_visual-portfolio](https://github.com/kxitta00/ohm_visual-portfolio) — เว็บพอร์ตโฟลิโอช่างภาพให้เพื่อน (ฝึกจัด layout)
+- [weather-explorer](https://github.com/kxitta00/weather-explorer) — ดูสภาพอากาศจาก API (ฝึกดึงข้อมูล + จัดการ error ด้วย try/catch)
+- [quick-spend](https://github.com/kxitta00/quick-spend) — แอปบันทึกรายรับรายจ่ายไว้ใช้เอง (ฝึกทำเว็บแอปครบทุกส่วน ในสเกลเล็ก)
+
+จากนั้นใช้ React ทำ landing page ร่วมกับรุ่นพี่ แล้วมาเป็นโปรเจกต์นี้
+
+<!-- TODO: ใส่ชื่อ / ลิงก์ติดต่อ -->
