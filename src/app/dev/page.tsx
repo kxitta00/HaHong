@@ -1,5 +1,6 @@
 import type { Room } from "@/data/seed";
 import { Logo } from "@/components/brand/Logo";
+import { MobilePage } from "@/components/layout/MobilePage";
 import { HowToBox } from "@/components/search/HowToBox";
 import { NotFoundRoom } from "@/components/search/NotFoundRoom";
 import { RecentList } from "@/components/search/RecentList";
@@ -136,6 +137,31 @@ export default function DevPage() {
               <NotFoundRoom query="9999" />
             </div>
           </div>
+        </ShowcaseFrame>
+
+        <ShowcaseFrame title="MobilePage (มี top: SearchHeader + SearchForm / children: HowToBox)">
+          <MobilePage
+            top={
+              <>
+                <SearchHeader />
+                <SearchForm />
+              </>
+            }
+          >
+            <HowToBox />
+          </MobilePage>
+        </ShowcaseFrame>
+
+        <ShowcaseFrame title='MobilePage (ไม่มี top: SearchBar + ResultSummary + ResultCard)'>
+          <MobilePage>
+            <SearchBar query="34-7" />
+            <ResultSummary count={1} />
+            <ResultCard
+              room={SAMPLE_ROOMS[2]}
+              buildingName="อาคาร 34"
+              query="34-7"
+            />
+          </MobilePage>
         </ShowcaseFrame>
       </div>
     </main>
