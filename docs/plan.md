@@ -21,7 +21,7 @@
 Next.js (เซิร์ฟเวอร์บน Vercel)
   - Server Component  → ดึงข้อมูลห้องมาแสดง
   - Server Action     → รับฟอร์มจากแอดมิน ตรวจข้อมูล บันทึก
-  - Middleware        → เช็กว่าล็อกอินแล้วหรือยัง
+  - Proxy (`src/proxy.ts`) → เช็กว่าล็อกอินแล้วหรือยัง (Next 16 เปลี่ยนชื่อจาก Middleware)
         ↓  query / upload
 Supabase
   - Database (Postgres) → buildings, fixed_steps, rooms, steps
@@ -73,8 +73,8 @@ Supabase
 
 ## [ ] ขั้น 7 · ล็อกอินแอดมิน
 - **Antigravity (ผ่านใบงาน):** หน้าตาหน้าล็อกอิน
-- **ฉัน:** Supabase Auth (อีเมล + รหัสผ่าน) · Middleware กันคนที่ยังไม่ล็อกอินเข้า `/admin`
-- ได้เรียน: Auth, session, Middleware
+- **ฉัน:** Supabase Auth (อีเมล + รหัสผ่าน) · Proxy (`src/proxy.ts`) พาคนที่ยังไม่ล็อกอินไปหน้าล็อกอิน (เป็นแค่ด่านแรก ด่านจริงคือเช็กสิทธิ์ใน Server Action + RLS)
+- ได้เรียน: Auth, session, Proxy (Next 16 เปลี่ยนชื่อจาก Middleware)
 
 ## [ ] ขั้น 8 · รูปและเส้นทางบนพื้น
 - **Antigravity (ผ่านใบงาน):** หน้าตาหน้าแก้ไขขั้น (ปุ่มกล้อง กรอบรูป ปุ่มย้อนจุด/ล้างเส้น/ถ่ายใหม่) หน้าวิธีถ่ายรูป

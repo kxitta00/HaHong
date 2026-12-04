@@ -34,9 +34,9 @@ export type Step = {
 export type Building = { id: string; name: string; fullName: string };
 
 export type Room = {
-  id: string; // ใช้ใน URL /room/34-707
+  id: string; // ใช้ใน URL /room/34-707 และแทน {ห้อง}
   buildingId: string;
-  number: string; // แทน {ห้อง}
+  number: string; // เลขห้องอย่างเดียว ใช้ค้นหา
   name: string;
   side: Side; // ใช้เลือกทางร่วม
   floor: number; // แทน {ชั้น}
@@ -201,7 +201,7 @@ export const roomSteps: Record<string, Step[]> = {
       alt: "ทางเดินผ่านห้อง 34-705",
       tag: "ผ่านห้อง 705",
       title: "เดินผ่านห้อง 34-705",
-      detail: "ห้องพักอาจารย์ 34-705 อยู่ซ้ายมือ ห้อง 707 อยู่ถัดไปไม่ไกล",
+      detail: "ห้องพักอาจารย์ 34-705 อยู่ซ้ายมือ ห้อง 34-707 อยู่ถัดไปไม่ไกล",
       marker: { type: "path", pts: [[0.5, 0.97], [0.58, 0.8], [0.64, 0.66], [0.66, 0.6]] },
     },
     {

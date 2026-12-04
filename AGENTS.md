@@ -24,7 +24,7 @@
 **AI ห้ามเขียน** (เจ้าของโปรเจกต์ทำเอง):
 - `useState`, `useEffect`, event handler, logic
   → ใน component ให้เว้นเป็น props ไว้ เช่น `onNext`, `onPrev`, `onTap(x, y)`
-- `page.tsx` ที่ดึงข้อมูล · Supabase · Server Actions · Auth · Middleware · RLS · Storage
+- `page.tsx` ที่ดึงข้อมูล · Supabase · Server Actions · Auth · Proxy (เดิมชื่อ Middleware) · RLS · Storage
 - การเลือกว่าไฟล์ไหนเป็น Server หรือ Client Component
 - ห้ามใส่ `"use client"` เองถ้าใบงานไม่ได้สั่ง
 
