@@ -57,10 +57,10 @@ function ShowcaseFrame({
 }) {
   return (
     <section className="flex flex-col items-center gap-2.5">
-      <h2 className="w-[390px] max-w-full text-sm font-semibold text-muted-foreground">
+      <h2 className="w-97.5 max-w-full text-sm font-semibold text-muted-foreground">
         {title}
       </h2>
-      <div className="w-[390px] max-w-full overflow-hidden rounded-[24px] border border-line bg-background shadow-sm">
+      <div className="w-97.5 max-w-full overflow-hidden rounded-[24px] border border-line bg-background shadow-sm">
         {children}
       </div>
     </section>
@@ -70,7 +70,7 @@ function ShowcaseFrame({
 export default function DevPage() {
   return (
     <main className="min-h-dvh bg-locked-bg px-4 py-8">
-      <div className="mx-auto flex max-w-[440px] flex-col gap-8">
+      <div className="mx-auto flex max-w-110 flex-col gap-8">
         <div className="text-center">
           <h1 className="text-xl font-bold text-foreground">
             HaHong UI · ใบงาน 001
@@ -131,7 +131,7 @@ export default function DevPage() {
         </ShowcaseFrame>
 
         <ShowcaseFrame title='SearchBar + NotFoundRoom (query="9999")'>
-          <div className="flex min-h-[600px] flex-col p-5">
+          <div className="flex min-h-150 flex-col p-5">
             <SearchBar query="9999" />
             <div className="flex flex-1 flex-col justify-center py-8">
               <NotFoundRoom query="9999" />

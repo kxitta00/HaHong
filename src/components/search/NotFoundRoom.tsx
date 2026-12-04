@@ -16,7 +16,7 @@ export function NotFoundRoom({ query }: NotFoundRoomProps) {
         ไม่พบห้อง {query}
       </h2>
 
-      <p className="mt-2.5 max-w-[300px] text-base leading-relaxed text-muted-foreground">
+      <p className="mt-2.5 max-w-75 text-base leading-relaxed text-muted-foreground">
         ลองตรวจเลขห้องในตารางเรียนอีกครั้ง
         <br />
         หรือพิมพ์แค่ตัวเลขข้างหน้า เช่น 34

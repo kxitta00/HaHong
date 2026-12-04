@@ -36,7 +36,7 @@ export function ResultCard({ room, buildingName, query }: ResultCardProps) {
   return (
     <Link
       href={`/room/${room.id}`}
-      className="flex min-h-[80px] items-center gap-3.5 rounded-card border border-line bg-background px-4 py-3.5 transition-colors hover:bg-surface active:bg-pastel"
+      className="flex min-h-20 items-center gap-3.5 rounded-card border border-line bg-background px-4 py-3.5 transition-colors hover:bg-surface active:bg-pastel"
     >
       <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-[14px] bg-pastel text-primary">
         <DoorOpen aria-hidden="true" className="h-6 w-6" />

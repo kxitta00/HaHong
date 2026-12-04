@@ -29,7 +29,7 @@ export function RecentList({ items }: RecentListProps) {
           <li key={item.id}>
             <Link
               href={`/room/${item.id}`}
-              className="flex min-h-[72px] items-center gap-3.5 rounded-card bg-surface px-4 py-3.5 transition-colors hover:bg-pastel active:bg-pastel"
+              className="flex min-h-18 items-center gap-3.5 rounded-card bg-surface px-4 py-3.5 transition-colors hover:bg-pastel active:bg-pastel"
             >
               <Clock
                 aria-hidden="true"
